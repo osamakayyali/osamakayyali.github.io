@@ -192,15 +192,15 @@
     {
       "id": "workshop",
       "title": "Bath · The workshop",
-      "body": "I switched from finance to computer science after internships in Amman. At Bath I trained a neural network from scratch in NumPy. It classified 92.4% of emails correctly on held-out data.",
+      "body": "I switched from finance to computer science after internships in Amman. At Bath I built a Morse messenger with two Arduinos. One sends a message in flashes of light. The other decodes it, saves it in an LCD inbox and signals that it arrived.",
       "stats": [
         [
           "92.4%",
-          "spam, held-out"
+          "spam detection accuracy"
         ],
         [
           "60/60",
-          "sudoku solved"
+          "Sudoku puzzles solved"
         ],
         [
           "~930",
@@ -215,24 +215,24 @@
       "gallery": [
         [
           "morse",
-          "My Morse messenger prototype. Two Arduinos exchange messages using light and confirm when a message arrives."
+          "My Morse messenger. If the receiving Arduino stays silent for five seconds, the sender flags a timeout."
         ],
         [
           "sudoku",
-          "A puzzle and its solution from my Sudoku project. The solver starts with the square that has the fewest possible values."
+          "My solver picks the square with the fewest legal moves. If a choice leaves another square with no options, it backs up and tries again."
         ],
         [
           "workshop",
-          "Innov8 build night · Making time to build with other students at Bath."
+          "Innov8 build night at Bath. I started the programme so students could build and test their own AI projects together."
         ],
         [
           "hackathon",
-          "Innov8 AI Hackathon · A room of teams turning ideas into working prototypes."
+          "Innov8 AI Hackathon at Bath. Teams put their prototypes to the test."
         ]
       ],
       "place": "University of Bath",
-      "headline": "University of Bath",
-      "summary": "At Bath, I built an optical messenger. My email classifier reached 92.4% accuracy on unseen data."
+      "headline": "Bath · My workshop",
+      "summary": "I built a game that writes its own walkthrough and a Sudoku solver that cracked all 60 test puzzles."
     },
     {
       "id": "cinema",
@@ -320,19 +320,19 @@
     },
     {
       "name": "Email classifier",
-      "description": "Trained a neural network from scratch in NumPy on email features. It achieved 92.4% accuracy on held-out data."
+      "description": "I combined Naive Bayes and logistic regression in NumPy. Trained on 1,000 emails with 54 features, the model reached 92.4% accuracy on unseen emails."
     },
     {
       "name": "Optical messenger",
-      "description": "Two Arduinos send Morse code through light, confirm delivery and display received messages in an LCD inbox. About 930 lines of C++."
+      "description": "I built a two-way Morse link between two Arduinos in about 930 lines of C++. Each device can send messages, confirm delivery and replay them from its inbox."
     },
     {
       "name": "Sudoku solver",
-      "description": "Solved 60/60 puzzles using bitmasks and backtracking. The solver tries the cell with the fewest possible values first."
+      "description": "My Python solver cracked 60/60 test puzzles. It tracks legal moves with bitmasks, tackles the most constrained cell first and backtracks at dead ends."
     },
     {
       "name": "Haskell game engine",
-      "description": "Wrote a purely functional text adventure engine in about 556 lines of Haskell."
+      "description": "I built a text adventure that generates its own walkthrough. In about 556 lines of Haskell, the engine searches the map, assembles a party and explores branching dialogue."
     },
     {
       "name": "Osama’s Craft",

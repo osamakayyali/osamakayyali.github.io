@@ -255,15 +255,28 @@ button.gold:hover:not(:disabled) {
   top: var(--top);
   right: var(--inset);
   z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#sound[aria-pressed='true'] .muted,
+#sound[aria-pressed='false'] .waves,
+#ui:not([data-mode='title']) #sound span {
+  display: none;
 }
 #ui:not([data-mode='title']) #sound {
-  display: none;
+  width: 44px;
+  padding: 0;
+}
+#sound[aria-pressed='false'] svg {
+  color: var(--gold);
 }
 #hud {
   position: absolute;
   top: var(--top);
   left: var(--inset);
-  right: var(--inset);
+  right: calc(var(--inset) + 51px);
   display: flex;
   gap: 9px;
   z-index: 2;

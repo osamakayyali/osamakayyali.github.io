@@ -46,12 +46,20 @@ function stage(value,message){
     </nav>
     <div id="loader" role="status"><span>Opening the world</span><progress aria-label="World loading" value="1" max="6"></progress></div>
   </main>
-  <button id="sound" aria-pressed="false">♫ Sound</button>
   <nav id="hud" aria-label="World">
     <button id="home">Menu</button>
     <button id="backSigns" hidden>Back to signs</button>
     <button id="cvBtn">View CV</button>
   </nav>
+  <audio id="music" title="Haggstrom by C418" loop preload="none" src="assets/haggstrom.mp3"></audio>
+  <button id="sound" aria-label="Sound" aria-pressed="true">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+      <path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z"/>
+      <path class="waves" d="M14 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zm3-4h2v2h2v2h2v8h-2v2h-2v2h-2v-2h2v-2h2V8h-2V6h-2z"/>
+      <path class="muted" d="M15 9l6 6m0-6-6 6" stroke="currentColor" stroke-width="2.5"/>
+    </svg>
+    <span>Sound on</span>
+  </button>
   <div id="compass" hidden></div>
   <button hidden id="action" class="gold"></button>
   <dialog id="activity"></dialog>
@@ -96,7 +104,7 @@ import {landmarks} from './landmarks.js'
 import {explorer,landings} from './explore.js'
 import {villageLife} from './village-life.js'
 import {village,spawn} from './village.js'
-import {toggle,movement} from './sound.js'
+import {setupSound,movement} from './sound.js'
 import {activities} from './activities.js'
 import {FACES} from './faces.js'
 import {stream,seaMaterial} from './world.js'
@@ -111,6 +119,7 @@ import { createBody, createAvatar } from './player.js';
 
 // check before building anything: a device without WebGL2 goes straight to the plain CV
 if (!document.createElement('canvas').getContext('webgl2')) { location.replace('cv.html'); throw new Error('no WebGL2, sent to cv.html'); }
+setupSound(document.getElementById('sound'), document.getElementById('music'))
 stage(2,'Reading the story')
 const CONTENT = await fetch('content.json').then(r => r.json());
 const params = new URLSearchParams(location.search);
@@ -1068,7 +1077,6 @@ $('backSigns').onclick=backToSigns
 walk.backToSigns=backToSigns
 walk.arrive=arrive
 
-$('sound').onclick=()=>toggle($('sound'))
 function titleScreen(){
   album.select(null)
   clearTimeout(fadeTimer)
