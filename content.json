@@ -1,0 +1,396 @@
+{
+  "contact": "https://www.linkedin.com/in/okayyali/",
+  "name": "Osama Kayyali",
+  "tagline": "I captained Amman FC. Now I build software for football clubs and leagues.",
+  "proof": [
+    "Co-founder & CTO, Tomo",
+    "President, Bath Entrepreneurs",
+    "Campus Lead, OpenAI Student Collective",
+    "CS with AI, Bath"
+  ],
+  "stops": [
+    {
+      "id": "amman",
+      "title": "Amman · The first pitch",
+      "body": "At 16, I walked into the office at the sports complex where I trained and pitched the manager on vending machines. That became ToGO. I spent 12 years at Amman FC and eventually captained the team.",
+      "stats": [
+        [
+          "12 years",
+          "at Amman FC"
+        ],
+        [
+          "16",
+          "started ToGO"
+        ]
+      ],
+      "cvHeading": "Amman · Football and early ventures",
+      "cv": [
+        "I captained Amman FC during my 12 years at the club. We won promotion to the first division and finished third in the Jordanian national league.",
+        "At 16, I founded ToGO Vending at the sports complex where I trained."
+      ],
+      "gallery": [
+        [
+          "portrait",
+          "Osama Kayyali · From Amman to Bath"
+        ]
+      ],
+      "place": "Amman, Jordan",
+      "headline": "Hi, I’m Osama",
+      "summary": "I captained Amman FC. At 16, I started my first business selling drinks at our training ground."
+    },
+    {
+      "id": "tomo",
+      "title": "Tomo · From pitch to product",
+      "body": "After training, a coach might remember a great pass that never made the stats. At Tomo I’m building tools to keep those observations in a player record that clubs and leagues can use over a season.",
+      "stats": [
+        [
+          "May 2026",
+          "first app launched"
+        ],
+        [
+          "~400",
+          "first app signups"
+        ]
+      ],
+      "cvHeading": "Tomo · Co-founder & CTO",
+      "cv": [
+        "I launched Tomo’s AI training companion in May 2026. Around 400 athletes registered at one academy in Amman.",
+        "I built the app with React Native, Expo, Node.js and PostgreSQL on AWS. I’m now building Tomo Coach to turn voice notes into player reports for clubs and leagues."
+      ],
+      "gallery": [
+        [
+          "record",
+          "Tomo · A fictional player record from our club software design."
+        ],
+        [
+          "cup",
+          "Our league scheduling design. These are sample fixtures."
+        ],
+        [
+          "academy",
+          "An earlier academy prototype with fictional attendance and training records."
+        ]
+      ],
+      "place": "Tomo · Co-founder & CTO",
+      "headline": "Tomo · CTO",
+      "summary": "I co-founded Tomo. I’m turning coaches’ voice notes into player reports for football clubs.",
+      "demo": "tomo"
+    },
+    {
+      "id": "incube-openai",
+      "title": "Zurich · Inside the cube",
+      "body": "We spent five days living and building inside a glass cube in Zurich. Our brief from ELCA was about trust in public services. We pitched Tesera, a passport that links an AI agent’s requests to a verified person.",
+      "stats": [
+        [
+          "1 of 40",
+          "selected from 1,100+"
+        ],
+        [
+          "5",
+          "letters of intent"
+        ]
+      ],
+      "cvHeading": "InCube · ETH Zurich",
+      "cv": [
+        "ETH Zurich’s InCube selected me as one of 40 from 1,100+ applicants. In five days inside a glass cube, our team pitched Tesera, a way to trace an AI agent’s actions to a verified person. We secured five letters of intent."
+      ],
+      "gallery": [
+        [
+          "zurich-day",
+          "Outside our glass workspace in Zurich during the InCube Challenge."
+        ],
+        [
+          "pitch",
+          "Pitching Tesera at ETH Zurich after five days in the cube."
+        ],
+        [
+          "zurich-cube",
+          "We lived and worked in this cube for five days, in full view of the city."
+        ],
+        [
+          "zurich-inside",
+          "Turning our brief on trusted AI into a pitch, one sticky note at a time."
+        ],
+        [
+          "tesera",
+          "The idea behind Tesera · Each AI agent carries a passport tied to a verified person."
+        ],
+        [
+          "cube",
+          "Zurich · The glass cube and our ELCA team."
+        ],
+        [
+          "stage",
+          "The final presentation at ETH Zurich."
+        ]
+      ],
+      "place": "ETH Zurich · InCube",
+      "headline": "InCube · Zurich",
+      "summary": "I was one of 40 chosen from 1,100+. Our pitch for Tesera, an AI agent passport, secured five letters of intent.",
+      "demo": "tesera"
+    },
+    {
+      "id": "career",
+      "title": "Agent Quotient · AI lab",
+      "body": "How do you tell a good instruction from a lucky result? We built an open-source tool to compare coding sessions with test runs and commits. Before computer science, I worked in banking and investments in Amman.",
+      "section": "experience",
+      "stats": [],
+      "cvHeading": "Experience and internships",
+      "cv": [],
+      "place": "Agent Quotient",
+      "headline": "Agent Quotient",
+      "summary": "I co-built AQ. It checks coding sessions against tests and commits to measure how developers guide AI agents.",
+      "demo": "aq"
+    },
+    {
+      "id": "be",
+      "title": "Bath Entrepreneurs",
+      "body": "I joined Bath Entrepreneurs to help students land startup roles. On 12 November we ran four events in four hours, from an Innov8 build night to an Acceler8 showcase.",
+      "stats": [
+        [
+          "2,000+",
+          "members at Bath Entrepreneurs"
+        ],
+        [
+          "~70",
+          "students at one Innov8 build night"
+        ],
+        [
+          "$10M+",
+          "raised by Acceler8 alumni founders"
+        ]
+      ],
+      "cvHeading": "Bath Entrepreneurs · President",
+      "cv": [
+        "After leading Initi8, I became president in April 2026. I lead a team of 60 serving 2,000+ members. We ran 30+ events in ten weeks.",
+        "I founded Innov8 so students from any degree could build with AI. Around 70 students came to one build night.",
+        "Bath Entrepreneurs has accelerated 50+ startups. Acceler8 alumni founders have raised $10M+ collectively."
+      ],
+      "section": "programmes",
+      "gallery": [
+        [
+          "president",
+          "Bath Entrepreneurs · My introduction as president."
+        ],
+        [
+          "innov8",
+          "Launching Innov8, the AI programme I founded for students of any degree."
+        ],
+        [
+          "interview",
+          "On stage at Bath Entrepreneurs with John Elkington."
+        ],
+        [
+          "demo-day",
+          "Acceler8 Demo Day · Across cohorts, alumni founders have raised $10M+."
+        ]
+      ],
+      "place": "Bath Entrepreneurs",
+      "headline": "Bath Entrepreneurs",
+      "summary": "As president, I founded Innov8, our AI programme. Acceler8 alumni founders have raised $10M+."
+    },
+    {
+      "id": "workshop",
+      "title": "Bath · The workshop",
+      "body": "I switched from finance to computer science after internships in Amman. At Bath I trained a neural network from scratch in NumPy. It classified 92.4% of emails correctly on held-out data.",
+      "stats": [
+        [
+          "92.4%",
+          "spam, held-out"
+        ],
+        [
+          "60/60",
+          "sudoku solved"
+        ],
+        [
+          "~930",
+          "lines of C++"
+        ]
+      ],
+      "cvHeading": "University of Bath",
+      "cv": [
+        "BSc Computer Science with Artificial Intelligence."
+      ],
+      "section": "projects",
+      "gallery": [
+        [
+          "morse",
+          "My Morse messenger prototype. Two Arduinos exchange messages using light and confirm when a message arrives."
+        ],
+        [
+          "sudoku",
+          "A puzzle and its solution from my Sudoku project. The solver starts with the square that has the fewest possible values."
+        ],
+        [
+          "workshop",
+          "Innov8 build night · Making time to build with other students at Bath."
+        ],
+        [
+          "hackathon",
+          "Innov8 AI Hackathon · A room of teams turning ideas into working prototypes."
+        ]
+      ],
+      "place": "University of Bath",
+      "headline": "University of Bath",
+      "summary": "At Bath, I built an optical messenger. My email classifier reached 92.4% accuracy on unseen data."
+    },
+    {
+      "id": "cinema",
+      "title": "Cinema · The Lord of the Rings",
+      "body": "I love watching films. The Lord of the Rings is my favourite trilogy, so I built a little corner of this world for it. Ride west to the golden halls of Rohan, climb the terraces of Minas Tirith or follow the fire east to Mordor.",
+      "stats": [],
+      "cvHeading": "Away from the keyboard",
+      "cv": [
+        "Football and cinema. My favourite film trilogy is The Lord of the Rings."
+      ],
+      "place": "Off the clock",
+      "headline": "After the credits",
+      "summary": "My favourite trilogy is The Lord of the Rings. I built a shortcut to Mordor."
+    },
+    {
+      "id": "pier",
+      "title": "The pier · Meet Osama",
+      "body": "I’m one of two OpenAI Student Collective Campus Leads at Bath. If you coach a football team, want to run a build night or have a project in mind, I’d love to hear from you.",
+      "stats": [],
+      "cvHeading": "OpenAI Student Collective · Campus Lead",
+      "cv": [
+        "OpenAI selected me as one of two Campus Leads at Bath in its first global Student Collective cohort. 120+ people attended our OpenAI night."
+      ],
+      "gallery": [
+        [
+          "alps",
+          "In Switzerland for InCube. You can reach me on LinkedIn."
+        ]
+      ],
+      "place": "The pier",
+      "headline": "Let’s talk",
+      "summary": "I’m an OpenAI Student Collective Campus Lead at Bath. Want to host a build night together?"
+    }
+  ],
+  "splash": [
+    "From Amman to Bath!",
+    "Five days in a cube!",
+    "Find the golden hall!",
+    "Follow the lanterns!",
+    "Built after training!"
+  ],
+  "programmes": [
+    {
+      "name": "Acceler8",
+      "description": "8 teams earned places from 80 applications. Alumni founders have raised $10M+ collectively. Y Combinator backed Throxy and Pacific."
+    },
+    {
+      "name": "Initi8",
+      "description": "As Head of Initi8, I rebuilt the placement process and led a four-person team. We secured 9 roles at 4 startups."
+    },
+    {
+      "name": "Innov8",
+      "description": "I started Innov8 with four build nights and a panel. At our first AI hackathon, 8 teams tackled three case studies for a £500 prize."
+    },
+    {
+      "name": "Elev8",
+      "description": "Our team made 46 matches between students and 34 mentors for one-to-one advice on starting a company."
+    },
+    {
+      "name": "Collabor8",
+      "description": "We connect founders with potential teammates across 15+ universities, including UCL, Imperial, Cambridge and Durham."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tesera Flight Recorder",
+      "description": "Built a local prototype that compares signed agent checkpoints with independent API receipts. An offline verifier checks the hash chain and flags calls missing from the agent log."
+    },
+    {
+      "name": "AQ · Agent Quotient",
+      "description": "Co-built an open-source CLI that groups Claude Code and Codex sessions into episodes, checks test and commit outcomes, then weights five rubric scores by prompt count.",
+      "url": "https://github.com/osamakayyali/agent-quotient"
+    },
+    {
+      "name": "Initi8 outreach console",
+      "description": "Built a Next.js tool with GPT-4o-mini for founder research and email drafts. Reaching 55+ founders led to 7 meetings and 9 roles."
+    },
+    {
+      "name": "School timetabling",
+      "description": "Built the timetable and room allocator for the Grade 11–12 IB programme at Amman Academy, part of Nord Anglia Education."
+    },
+    {
+      "name": "Personal AI agent",
+      "description": "Built a Mac-hosted assistant that turns messages into notes and commitments and answers questions from my knowledge base through Telegram."
+    },
+    {
+      "name": "Email classifier",
+      "description": "Trained a neural network from scratch in NumPy on email features. It achieved 92.4% accuracy on held-out data."
+    },
+    {
+      "name": "Optical messenger",
+      "description": "Two Arduinos send Morse code through light, confirm delivery and display received messages in an LCD inbox. About 930 lines of C++."
+    },
+    {
+      "name": "Sudoku solver",
+      "description": "Solved 60/60 puzzles using bitmasks and backtracking. The solver tries the cell with the fewest possible values first."
+    },
+    {
+      "name": "Haskell game engine",
+      "description": "Wrote a purely functional text adventure engine in about 556 lines of Haskell."
+    },
+    {
+      "name": "Osama’s Craft",
+      "description": "A playable CV with streamed terrain, a rideable horse and lighting baked in Blender. Built with JavaScript, Three.js and WebGL."
+    }
+  ],
+  "experience": [
+    {
+      "name": "New London School",
+      "role": "Founding student & championship content lead",
+      "date": "Jun 2026 to present",
+      "description": "Co-wrote the Dwelly case and designed the judging rubric and AI screening tool for the UK National Case Championship."
+    },
+    {
+      "name": "ABC Investments",
+      "role": "Investment intern",
+      "date": "Jun to Aug 2025",
+      "description": "Tracked regional and international equities and derivatives for the brokerage desk."
+    },
+    {
+      "name": "Bank al Etihad",
+      "role": "Customer experience intern",
+      "date": "Feb to Apr 2025",
+      "description": "Analysed client meetings across Amman branches and reported recurring problems customers encountered."
+    },
+    {
+      "name": "PSUT Economics Society",
+      "role": "Research",
+      "date": "Oct to Dec 2024",
+      "description": "Wrote economics briefs and helped organise a public talk by Jordan’s former Minister of Digital Economy and Entrepreneurship."
+    },
+    {
+      "name": "Bank ABC",
+      "role": "Finance intern",
+      "date": "Summer 2023",
+      "description": ""
+    },
+    {
+      "name": "AAMUN",
+      "role": "Head of finance",
+      "date": "2022–23",
+      "description": "Managed a $50,000 conference budget."
+    },
+    {
+      "name": "Operation Smile",
+      "role": "Representative",
+      "date": "2022–23",
+      "description": ""
+    }
+  ],
+  "education": [
+    {
+      "name": "Amman Academy",
+      "description": "IB Diploma, 43/45. Scored 7/7 in both Mathematics AA HL and Chemistry HL. Athlete Award."
+    },
+    {
+      "name": "Languages",
+      "description": "Native English and Arabic."
+    }
+  ]
+}

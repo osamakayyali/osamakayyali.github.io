@@ -1,0 +1,106 @@
+{
+ "scale": 2.868271589279175,
+ "gamma": 2.2,
+ "meshes": [
+  {
+   "name": "sand",
+   "verts": 72232
+  },
+  {
+   "name": "stone",
+   "verts": 58700
+  },
+  {
+   "name": "dirt",
+   "verts": 4924
+  },
+  {
+   "name": "grassSide",
+   "verts": 11500
+  },
+  {
+   "name": "grassTop",
+   "verts": 30868
+  },
+  {
+   "name": "bath",
+   "verts": 9568
+  },
+  {
+   "name": "log",
+   "verts": 8156
+  },
+  {
+   "name": "blossom",
+   "verts": 4492
+  },
+  {
+   "name": "leaves",
+   "verts": 6612
+  },
+  {
+   "name": "sandstone",
+   "verts": 7368
+  },
+  {
+   "name": "white",
+   "verts": 3244
+  },
+  {
+   "name": "pitch",
+   "verts": 2456
+  },
+  {
+   "name": "yellow",
+   "verts": 972
+  },
+  {
+   "name": "pitchDark",
+   "verts": 2072
+  },
+  {
+   "name": "planks",
+   "verts": 6968
+  },
+  {
+   "name": "brick",
+   "verts": 4876
+  },
+  {
+   "name": "metal",
+   "verts": 1640
+  },
+  {
+   "name": "teal",
+   "verts": 1060
+  },
+  {
+   "name": "purple",
+   "verts": 368
+  },
+  {
+   "name": "red",
+   "verts": 212
+  },
+  {
+   "name": "green",
+   "verts": 168
+  },
+  {
+   "name": "navy",
+   "verts": 3864
+  },
+  {
+   "name": "orange",
+   "verts": 2812
+  },
+  {
+   "name": "black",
+   "verts": 2668
+  },
+  {
+   "name": "roof",
+   "verts": 4908
+  }
+ ]
+}
