@@ -1,7 +1,19 @@
 import * as THREE from 'three';
-import { tiles } from './terrain.js';
+import { chunk, tiles } from './terrain.js';
 export function stream(scene, textures) {
-  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  let worker, fallback, last;
+  try {
+    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = ({ data }) => install(data);
+    worker.onerror = () => {
+      worker.terminate();
+      worker = null;
+      last = null;
+    };
+  } catch {
+    // A browser that disallows module workers can still build the scene incrementally.
+    worker = null;
+  }
   const atlas = document.createElement('canvas');
   atlas.width = 16 * tiles.length;
   atlas.height = 16;
@@ -11,8 +23,7 @@ export function stream(scene, textures) {
   map.magFilter = map.minFilter = THREE.NearestFilter;
   const material = new THREE.MeshBasicMaterial({ map, vertexColors: true });
   const chunks = new Map();
-  let last;
-  worker.onmessage = ({ data }) => {
+  function install(data) {
     const { cx, cz, pos, uv, color, idx, cells } = data,
       key = cx + ',' + cz;
     if (!chunks.has(key) || chunks.get(key)) return;
@@ -30,7 +41,7 @@ export function stream(scene, textures) {
     entry.mesh = new THREE.Mesh(geo, material);
     entry.mesh.position.set(cx * 16, 0, cz * 16);
     scene.add(entry.mesh);
-  };
+  }
   return {
     get(x, y, z) {
       if (y < 4 || y >= 48) return;
@@ -42,7 +53,11 @@ export function stream(scene, textures) {
     update(p) {
       const x = Math.floor(p.x / 16),
         z = Math.floor(p.z / 16);
-      if (last === x + ',' + z) return;
+      if (last === x + ',' + z) {
+        if (fallback?.length) install(chunk(...fallback.shift()));
+        return;
+      }
+      if (!worker) fallback = [];
       last = x + ',' + z;
       const wanted = new Set();
       for (let r = 0; r <= 10; r++)
@@ -54,10 +69,13 @@ export function stream(scene, textures) {
               key = cx + ',' + cz;
             if (Math.hypot(cx + 0.5, cz + 0.5) < 4.8) continue;
             wanted.add(key);
-            if (!chunks.has(key)) {
-              chunks.set(key, null);
-              worker.postMessage([cx, cz]);
-            }
+            if (chunks.get(key)) continue;
+            const pending = chunks.has(key);
+            chunks.set(key, null);
+            // The phone entrance straddles two chunks. Build the whole footprint before play.
+            if (r <= 1) install(chunk(cx, cz));
+            else if (!worker) fallback.push([cx, cz]);
+            else if (!pending) worker.postMessage([cx, cz]);
           }
       for (const [key, entry] of chunks)
         if (!wanted.has(key)) {

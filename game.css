@@ -206,6 +206,12 @@ button.gold:hover:not(:disabled) {
     var(--slab),
     0 7px 10px #19131f55;
 }
+#buttons button {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 #buttons > *:before,
 #cvBtn:before {
   content: '';
@@ -217,19 +223,21 @@ button.gold:hover:not(:disabled) {
   image-rendering: pixelated;
   filter: drop-shadow(2px 2px #16132570);
 }
-#buttons #tourBtn {
-  --icon: url('assets/menu/compass.svg');
+#buttons #exploreBtn {
+  --icon: url('assets/menu/valley.svg');
   background: var(--grain), linear-gradient(#5a9251, #366c3e);
   color: #ffffe6;
 }
-#duration {
-  position: absolute;
-  right: 16px;
-  color: #fff18b;
-  font-size: 0.74em;
+#buttons #tourBtn {
+  --icon: url('assets/menu/compass.svg');
+  flex-direction: column;
+  gap: 0;
+  padding-block: 3px;
+  font-size: clamp(22px, 2vw, 34px);
 }
-#buttons #exploreBtn {
-  --icon: url('assets/menu/valley.svg');
+#duration {
+  color: #fff18b;
+  font-size: max(16px, .7em);
 }
 #readCvBtn,
 #cvBtn {
@@ -519,9 +527,6 @@ button.gold:hover:not(:disabled) {
     width: 27px;
     left: 12px;
   }
-  #duration {
-    right: 10px;
-  }
 }
 @media (max-width: 740px) {
   #card {
@@ -677,9 +682,6 @@ button.gold:hover:not(:disabled) {
     width: 24px;
     left: 10px;
   }
-  #duration {
-    right: 10px;
-  }
   #sound,
   #hud button {
     font-size: 18px;
@@ -816,6 +818,20 @@ button.gold:hover:not(:disabled) {
   margin: -23px 0 0 -23px;
   border-radius: 50%;
   background: #ffdb90dd;
+}
+#stick.dragging {
+  display: block;
+}
+@media (pointer: coarse) {
+  #guideTip:not([hidden]) ~ #stick:not(.dragging) {
+    display: block;
+    left: max(49px, calc(env(safe-area-inset-left) + 38px));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    scale: .62;
+    transform-origin: bottom;
+    border-color: #fffa;
+    background: #17142180;
+  }
 }
 #stick.sprint {
   border-color: var(--gold);

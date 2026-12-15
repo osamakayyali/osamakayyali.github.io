@@ -40,8 +40,8 @@ function stage(value,message){
       <span id="splash">From Amman to Bath!</span>
     </h1>
     <nav id="buttons" aria-label="Start">
-      <button id="tourBtn" disabled>Guided tour <span id="duration">1 min</span></button>
       <button id="exploreBtn" disabled>Explore world</button>
+      <button id="tourBtn" disabled>Recruiter speedrun <span id="duration">(Guided tour) · 1 min</span></button>
       <a id="readCvBtn" href="cv.html">View CV</a>
     </nav>
     <div id="loader" role="status"><span>Opening the world</span><progress aria-label="World loading" value="1" max="6"></progress></div>
@@ -99,6 +99,7 @@ import { evening } from './evening.js'
 import { openExample } from './examples.js'
 import {albumUI} from './exhibits.js'
 import {fly} from './flight.js'
+import {column} from './terrain.js'
 import {hub,entrance,chapterAt,pathAt,inValley,roads} from './trails.js'
 import {landmarks} from './landmarks.js'
 import {explorer,landings} from './explore.js'
@@ -743,7 +744,7 @@ function updateCompass() {
     if(dest){arrive(dest);return}
     const approach=z>20 && Math.abs(x-hub[0])<12
     $('compass').textContent=approach && z>31?'↑ The gate · '+Math.round(z-28)+' m':r<10?'The crossroads':road?road.title+' · '+road.label:'The crossroads'
-    const tip=approach?(z>30?(TOUCH?'Left thumb to walk · Drag right to look':'Walk through the gate · WASD to move · Mouse to look'):'Continue to the wooden signs')
+    const tip=approach?(z>30?(TOUCH?'Slide left thumb up to walk · Drag right thumb to look':'Walk through the gate · WASD to move · Mouse to look'):'Continue to the wooden signs')
      :r<20?'Choose a trail · Walk through its glowing gate'
      :road?road.label+' · '+Math.max(0,Math.round(32-r))+' m to gate':'Follow the gold stones to the signs'
     if($('guideTip').textContent!==tip)$('guideTip').textContent=tip
@@ -791,6 +792,7 @@ function startWalk(x, z, yaw, pitch=x===68?-.24:.175) {
   body.riding=body.flying=walk.front=false
   fitFov()
   walk.manualLook=!(x===hub[0]&&z>=entrance()[1]);resetInput();walk.first=walk.preferredFirst??true;walk.pitch=pitch;walk.dist=4.6;walk.boom=REDUCED?5:10;walk.running=null;walk.shot=0
+  region.update({x,z})
   const top = (() => { for (let y = 60; y > 0; y--) if (get(x, y, z)) return y + 0.5; return SEA + 0.5; })();
   body.teleport(x, top, z); walk.shownY = top; walk.yaw = yaw; walk.heading = yaw + Math.PI; walk.on = true; walk.since = 0;
   controls.enabled = false; exploring = true; labelsOn = true;
@@ -815,14 +817,19 @@ function releaseTap(action, time){
   if(time-first.pressed <= tapWindow)first.released=time
   else taps.delete(action)
 }
+function resetStick(){
+  const stick=$('stick')
+  stick.classList.remove('dragging','sprint')
+  stick.removeAttribute('style')
+  stick.firstChild.style.transform=''
+}
 function resetInput(){
   taps.clear()
   walk.keys.clear()
   walk.jump=walk.sprinting=false
   walk.lift=0
   walk.look=walk.stick=walk.up=walk.down=null
-  $('stick').style.display='none'
-  $('stick').classList.remove('sprint')
+  resetStick()
 }
 function freeCursor(){
   if(document.pointerLockElement===renderer.domElement)document.exitPointerLock()
@@ -860,6 +867,14 @@ function toggleFlight(){
 const camHit = (x, y, z) => get(Math.round(x), Math.round(y), Math.round(z));
 function updateWalk(dt) {
   walk.since += dt;
+  // Recover inside solid terrain without snapping onto the roof of the entrance.
+  if(inValley(body.p.x,body.p.z)){
+    const floor=column(Math.round(body.p.x),Math.round(body.p.z)).h+.5
+    if(body.p.y<floor-.001){
+      body.teleport(body.p.x,floor,body.p.z)
+      walk.shownY=floor
+    }
+  }
   if(!REDUCED && inValley(body.p.x,body.p.z)&&body.p.z>14&&body.p.z<48&&!walk.manualLook){
     walk.pitch=THREE.MathUtils.damp(walk.pitch,.035,3,dt)
   }
@@ -965,9 +980,11 @@ document.addEventListener('mousemove',e=>{
 })
 renderer.domElement.addEventListener('pointerdown', e => {
   if (!canLook()||document.pointerLockElement) return;
-  if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.45 && !walk.stick) {
+  if (e.pointerType === 'touch' && e.isTrusted) surface.setPointerCapture(e.pointerId)
+  if (e.pointerType === 'touch' && e.clientX < innerWidth / 2 && !walk.stick) {
     walk.stick = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 };
-    Object.assign($('stick').style, { display: 'block', left: `${e.clientX}px`, top: `${e.clientY}px` }); $('stick').firstChild.style.transform = '';
+    $('stick').classList.add('dragging')
+    Object.assign($('stick').style, { left: `${e.clientX}px`, top: `${e.clientY}px` });
   } else walk.look = { id: e.pointerId, x: e.clientX, y: e.clientY };
 });
 addEventListener('pointermove', e => {
@@ -989,14 +1006,15 @@ addEventListener('pointermove', e => {
 });
 const release = e => {
   if (walk.stick?.id===e.pointerId) {
-    if(e.type==='pointercancel')taps.delete('forward')
+    if(e.type!=='pointerup')taps.delete('forward')
     else if(walk.stick.forward)releaseTap('forward',e.timeStamp)
     walk.stick=null
-    $('stick').style.display='none'
+    resetStick()
   }
   if(walk.look?.id===e.pointerId)walk.look=null
 }
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
+surface.addEventListener('lostpointercapture', release)
 renderer.domElement.addEventListener('wheel', e => { if (walk.on) walk.dist = THREE.MathUtils.clamp(walk.dist + e.deltaY * 0.01, 3, 16); }, { passive: true });
 $('flyBtn').onclick=()=>{
   if(!canLook())return
@@ -1089,7 +1107,7 @@ function titleScreen(){
   for (const id of ['card','compass','action','discovery']) $(id).hidden=true
   $('start').inert=false
   Object.assign($('start').style,{display:'block',opacity:1})
-  $('tourBtn').focus()
+  $('exploreBtn').focus()
 }
 $('home').onclick=()=>walk.on ? adventure.settings() : titleScreen()
 walk.titleScreen = titleScreen
