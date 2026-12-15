@@ -301,6 +301,37 @@ export function landmarks(scene, textures, content, pixels) {
   }
   box(2, 21.25, 2, 13, 5.5, 1, ink);
   for (const x of [-4, 8]) box(x, 21.23, 2.56, 0.18, 5, 0.13, 0x42d67c);
+  // The pier doubles as a gateway. Leave three full blocks clear for riders.
+  const pierX = 85, pierZ = 4, jade = 0x128577, seaGlass = 0x74ffdc;
+  for (const side of [-1, 1]) {
+    const z = pierZ + side * 4;
+    solid(pierX, 6, z, 1, 5, 1, ink);
+    box(pierX, 4.7, z, 1.6, 1.6, 1.6, ink);
+    box(pierX, 5.52, z, 1.7, .16, 1.7, brass);
+    box(pierX, 8.25, z, 1.68, .5, 1.68, jade);
+    box(pierX - .52, 6.8, z, .1, 2.2, .22, seaGlass);
+    for (const y of [6, 7.65, 8.5]) box(pierX, y, z, 1.24, .14, 1.24, brass);
+  }
+  solid(pierX, 9, pierZ, 1, 1, 9, ink);
+  box(pierX, 9, pierZ, 1.7, 1.04, 9.4, ink);
+  for (const y of [8.48, 9.52]) box(pierX, y, pierZ, 1.8, .1, 9.6, brass);
+  caption(pierX - .86, 9, pierZ, 8.92, 1, 'OPENAI · CAMPUS LEAD').rotation.y = -Math.PI / 2;
+
+  // Stepped surround, cut back at the corners to silhouette the mark against the sky.
+  for (const [y, height, width] of [[10,1,5],[11,1,7],[14,5,9],[17,1,7],[18,1,5]]) {
+    solid(pierX, y, pierZ, 1, height, width, ink);
+    box(pierX, y, pierZ, .86, height, width + .36, jade);
+    for (const side of [-1, 1]) {
+      const edge = pierZ + side * width / 2;
+      box(pierX - .53, y, edge, .14, height, .14, seaGlass);
+      if (y !== 14) {
+        const upper = y > 14;
+        box(pierX - .53, y + (upper ? -.5 : .5), edge + side * .5, .14, .14, 1, seaGlass);
+      }
+    }
+  }
+  for (const y of [9.57, 18.5]) box(pierX - .53, y, pierZ, .14, .14, 5, seaGlass);
+  flush();
   async function signs() {
     const loader = new GLTFLoader();
     const path = 'assets/brand/reliefs.glb';
@@ -322,7 +353,10 @@ export function landmarks(scene, textures, content, pixels) {
       model.position.set(x, y, z);
       model.scale.setScalar(width);
       scene.add(model);
+      return model;
     }
+    const mark = logo('openai', pierX - .52, 14, pierZ, 7.1);
+    mark.rotation.y = -Math.PI / 2;
     logo('tomo', 2, 21.27, 2.52, 10.8);
     logo('be-mark', 26, 19.61, -5.2, 6.1);
     content.programmes.forEach(({ name }, i) =>

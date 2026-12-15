@@ -804,16 +804,32 @@ button.gold:hover:not(:disabled) {
   border-radius: 50%;
   background: #ffdb90dd;
 }
-#jumpBtn {
+#stick.sprint {
+  border-color: var(--gold);
+}
+#airControls {
   position: absolute;
-  right: 14px;
-  bottom: 20px;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+}
+#airControls button {
   width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: none;
+  height: 52px;
   padding: 0;
   touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#airControls #flyBtn {
+  color: var(--gold);
+}
+@media (pointer: coarse) and (max-width: 540px) {
+  #ui #action, #ui #guideTip, #ui #discovery {
+    max-width: calc(100vw - 172px);
+    padding-inline: 7px;
+  }
 }
 @media (max-width: 900px) {
   #compass {
@@ -1091,7 +1107,7 @@ dialog output {
   font: 25px/1 var(--type);
   border-radius: 0;
 }
-#jumpBtn {
+#airControls button {
   border-radius: 0;
   font-size: 21px;
 }

@@ -58,7 +58,11 @@ function stage(value,message){
   <div id="discovery" role="status" hidden></div>
   <div id="guideTip" hidden></div><div id="reticle" hidden></div><div id="passage"></div>
   <div id="stick"><i></i></div>
-  <button id="jumpBtn" aria-label="Jump">Jump</button>
+  <div id="airControls" hidden>
+    <button id="flyBtn">Fly</button>
+    <button id="downBtn" hidden>Down</button>
+    <button id="jumpBtn">Jump</button>
+  </div>
   <section id="card" aria-label="Guided tour" hidden>
     <div id="story">
       <div id="extras">
@@ -634,7 +638,7 @@ const chapters={
   ...CAMS,
   amman:{cam:[-28,19.6,34],at:[-47,14,38],camP:[-26,19,37]},
   tomo:{cam:[-11,21,40],at:[2,14,15],camP:[-5,23,40]},
-  pier:{...CAMS.pier,at:[95,8,13]},
+  pier:{cam:[69,11,-5],at:[85,11.7,2.5],camP:[68,12,-4.5]},
   'incube-openai':{cam:[9,18,-31],at:[6,10,-50],camP:[8,24,-25]},
   career:{cam:[-32,18,39],at:[-37,16,24],camP:[-34,17,36]},
   be:{cam:[42,19.5,11],at:[28.5,13.35,-2.6],camP:[39,18,12]},
@@ -761,11 +765,11 @@ const avatar = createAvatar(M); scene.add(avatar);
 const blob = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), new THREE.MeshBasicMaterial({ color: 0x1a0d1a, transparent: true, opacity: 0.35, depthWrite: false }));
 blob.rotation.x = -Math.PI / 2; scene.add(blob); // a soft spot under the feet, which reads in every quality tier
 const walk = { on: false, yaw: -Math.PI / 2, pitch: 0.32, dist: 7, heading: Math.PI / 2, keys: new Set(), stick: null, look: null, jump: false, since: 0, shownY: 15.5 };
-const preferences={fov:67,sensitivity:6,range:141,flight:false,look:true,night:!REDUCED}
+const preferences={fov:67,sensitivity:6,range:141,flight:true,look:true,night:!REDUCED}
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 avatar.position.copy(body.p); avatar.rotation.y = walk.heading;
 // put the character somewhere, facing along yaw (the camera sits behind)
-function startWalk(x, z, yaw, pitch=x===68?.07:.175) {
+function startWalk(x, z, yaw, pitch=x===68?-.24:.175) {
   tour=null
   $('ui').dataset.mode='walk'
   $('card').hidden=$('discovery').hidden=true
@@ -777,20 +781,56 @@ function startWalk(x, z, yaw, pitch=x===68?.07:.175) {
   $('backSigns').hidden=$('reticle').hidden=false
   body.riding=body.flying=walk.front=false
   fitFov()
-  walk.manualLook=!(x===hub[0]&&z>=entrance()[1]);walk.keys.clear();walk.stick=null;walk.look=null;walk.first=walk.preferredFirst??true;walk.pitch=pitch;walk.dist=4.6;walk.boom=REDUCED?5:10;walk.running=null;walk.shot=0
+  walk.manualLook=!(x===hub[0]&&z>=entrance()[1]);resetInput();walk.first=walk.preferredFirst??true;walk.pitch=pitch;walk.dist=4.6;walk.boom=REDUCED?5:10;walk.running=null;walk.shot=0
   const top = (() => { for (let y = 60; y > 0; y--) if (get(x, y, z)) return y + 0.5; return SEA + 0.5; })();
   body.teleport(x, top, z); walk.shownY = top; walk.yaw = yaw; walk.heading = yaw + Math.PI; walk.on = true; walk.since = 0;
   controls.enabled = false; exploring = true; labelsOn = true;
-  $('jumpBtn').style.display = TOUCH ? 'block' : 'none';
+  $('airControls').hidden = !TOUCH;
+  syncFlightButtons()
+}
+const lastTap = new Map()
+function resetInput(){
+  lastTap.clear()
+  walk.keys.clear()
+  walk.jump=walk.sprinting=false
+  walk.lift=0
+  walk.look=walk.stick=walk.up=walk.down=null
+  $('stick').style.display='none'
+  $('stick').classList.remove('sprint')
 }
 function freeCursor(){
   if(document.pointerLockElement===renderer.domElement)document.exitPointerLock()
-  walk.keys.clear()
-  walk.look=walk.stick=null
-  $('stick').style.display='none'
+  resetInput()
 }
 walk.freeCursor=freeCursor
-function stopWalk() { $('guideTip').hidden=$('reticle').hidden=$('backSigns').hidden=true;freeCursor(); walk.on = false; walk.keys.clear(); walk.look=walk.stick=null; controls.enabled = true; $('jumpBtn').style.display = 'none'; $('stick').style.display = 'none'; }
+function stopWalk() {
+  $('guideTip').hidden=$('reticle').hidden=$('backSigns').hidden=$('airControls').hidden=true
+  freeCursor()
+  walk.on=false
+  controls.enabled=true
+}
+function syncFlightButtons(){
+  if(!TOUCH)return
+  const fly=$('flyBtn'), down=$('downBtn')
+  const unavailable=body.riding || !preferences.flight
+  if(fly.hidden!==unavailable)fly.hidden=unavailable
+  if(down.hidden===body.flying){
+    down.hidden=!body.flying
+    fly.textContent=body.flying?'Land':'Fly'
+    $('jumpBtn').textContent=body.flying?'Up':'Jump'
+  }
+}
+function toggleFlight(){
+  if(!preferences.flight||body.riding)return
+  body.flying=!body.flying
+  body.v.y=0
+  walk.jump=false
+  // A quick tap should lift the player clear of the ground before hovering.
+  walk.lift = body.flying ? .2 : 0
+  walk.down=walk.up=null
+  syncFlightButtons()
+  if(body.flying&&!TOUCH)adventure.notify('Space to rise · Ctrl to descend · Double Space to land')
+}
 const camHit = (x, y, z) => get(Math.round(x), Math.round(y), Math.round(z));
 function updateWalk(dt) {
   walk.since += dt;
@@ -807,12 +847,20 @@ function updateWalk(dt) {
   let iz = (k.has('KeyW') ? 1 : 0) - (k.has('KeyS') ? 1 : 0);
   if (walk.stick) { ix = walk.stick.dx; iz = -walk.stick.dy; }
   const len = Math.hypot(ix,iz)
-  body.crouch(k.has('ControlLeft')||k.has('ControlRight'))
-  const running=k.has('ShiftLeft')||k.has('ShiftRight')||(walk.stick&&len>.95)
+  syncFlightButtons()
+  const descend=k.has('ControlLeft')||k.has('ControlRight')||walk.down!==null
+  body.crouch(!body.flying&&descend)
+  const fullStick=!!walk.stick&&len>.95
+  if(walk.stick)$('stick').classList.toggle('sprint',fullStick)
+  const running=k.has('ShiftLeft')||k.has('ShiftRight')||(walk.sprinting&&iz>0)||fullStick
   const pace=body.riding?(running?16:9):body.crouching?2.6:running?9:5.5
   const speed=pace*Math.min(1,len)
   const wish = len ? { x: (f.x * iz + r.x * ix) / len * speed, z: (f.z * iz + r.z * ix) / len * speed } : { x: 0, z: 0 };
-  const wasGround=body.onGround; body.step(dt, wish, walk.jump || k.has('Space')); walk.jump = false;
+  const wasGround=body.onGround
+  const rise=walk.up!==null || (walk.lift>0 && !descend)
+  body.step(dt, wish, k.has('Space') || (body.flying ? rise : walk.jump), descend)
+  walk.lift=descend?0:Math.max(0,walk.lift-dt)
+  walk.jump=false
   const velocity=Math.hypot(body.v.x,body.v.z)
   movement(dt,body,wasGround,camHit(body.p.x,body.p.y-.1,body.p.z),velocity)
 
@@ -908,10 +956,43 @@ addEventListener('pointermove', e => {
 const release = e => { if (walk.stick && e.pointerId === walk.stick.id) { walk.stick = null; $('stick').style.display = 'none'; } if (walk.look && e.pointerId === walk.look.id) walk.look = null; };
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 renderer.domElement.addEventListener('wheel', e => { if (walk.on) walk.dist = THREE.MathUtils.clamp(walk.dist + e.deltaY * 0.01, 3, 16); }, { passive: true });
-$('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); walk.jump = true; });
+$('flyBtn').onclick=()=>{if(canLook())toggleFlight()}
+for(const [id,axis] of [['jumpBtn','up'],['downBtn','down']]){
+  const button=$(id)
+  button.onpointerdown=e=>{
+    if(!canLook())return
+    e.preventDefault()
+    button.setPointerCapture(e.pointerId)
+    walk[axis]=e.pointerId
+    if(axis==='up'&&!body.flying)walk.jump=true
+  }
+  button.onlostpointercapture=button.onpointercancel=button.onpointerup=e=>{
+    if(walk[axis]===e.pointerId)walk[axis]=null
+  }
+}
 const GAME_KEYS = new Set(['ControlLeft','ControlRight','KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight']);
-addEventListener('keydown', e => { if (walk.on && !$('cvPanel').open && !$("activity").open && !(e.code==="Space"&&e.target.closest("button")) && GAME_KEYS.has(e.code) && !e.target.closest?.('input, textarea')) { walk.keys.add(e.code); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); } });
-addEventListener('keyup', e => walk.keys.delete(e.code));
+addEventListener('keydown', e => {
+  const code=e.code
+  if(!canLook() || !GAME_KEYS.has(code) || e.target.closest?.('input, textarea'))return
+  if(code==='Space' && e.target.closest?.('button'))return
+  if(code.startsWith('Arrow') || code==='Space')e.preventDefault()
+  if(e.repeat || walk.keys.has(code))return
+  walk.keys.add(code)
+  if(code!=='Space' && code!=='KeyW')return
+  const now=performance.now()
+  if(lastTap.has(code) && now-lastTap.get(code)<330){
+    lastTap.delete(code)
+    if(code==='KeyW')walk.sprinting=true
+    else toggleFlight()
+  }else{
+    lastTap.set(code,now)
+    if(code==='Space')walk.jump=true
+  }
+})
+addEventListener('keyup', e => {
+  walk.keys.delete(e.code)
+  if(e.code==='KeyW')walk.sprinting=false
+})
 addEventListener('blur', freeCursor);
 window.__walk = { body, walk }; // for scripted play-tests
 
@@ -939,7 +1020,7 @@ function backToSigns(){
   startWalk(...hub)
   flash()
 }
-$('backSigns').onclick=backToSigns
+$('backSigns').onclick=e=>{if(e.detail)e.currentTarget.blur();backToSigns()}
 walk.backToSigns=backToSigns
 walk.arrive=arrive
 
@@ -1040,7 +1121,7 @@ $('loader').remove()
 $('tourBtn').disabled = $('exploreBtn').disabled = false
 performance.mark('world-ready')
 $('activity').addEventListener('close',()=>{
-  walk.keys.clear()
+  resetInput()
   // Native dialogs restore their opener. Only replace focus if the opener disappeared.
   if(tour && document.activeElement===document.body) $('nextBtn').focus({preventScroll:true})
 })

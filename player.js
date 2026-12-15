@@ -80,7 +80,7 @@ export function createBody(world, start) {
   };
 
   // wish is the walking velocity in blocks per second on x and z; jump starts a jump if standing
-  body.step = (dt, wish, jump) => {
+  body.step = (dt, wish, jump, descend = body.crouching) => {
     const gain = 1 - Math.exp(-dt * 14);
     const scale = body.swimming ? 0.57 : 1;
     v.x += (wish.x * scale - v.x) * gain;
@@ -90,7 +90,7 @@ export function createBody(world, start) {
     for (let left = Math.min(dt, 0.1); left > 1e-9; left -= STEP_DT) {
       const h = Math.min(STEP_DT, left);
       if (body.flying && !body.riding) {
-        v.y = jump ? 8 : body.crouching ? -8 : 0;
+        v.y = jump ? 8 : descend ? -8 : 0;
         moveAcross('x', v.x * h);
         moveAcross('z', v.z * h);
         if (v.y) moveUp(v.y * h);

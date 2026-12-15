@@ -12,7 +12,7 @@
     {
       "id": "amman",
       "title": "Amman · The first pitch",
-      "body": "At 16, I walked into the office at the sports complex where I trained and pitched the manager on vending machines. That became ToGO. I spent 12 years at Amman FC and eventually captained the team.",
+      "body": "At 16, I walked into the office at the sports complex where I trained and pitched the manager on vending machines. That became my first business, ToGO Vending. I spent 12 years at Amman FC and eventually captained the team.",
       "stats": [
         [
           "12 years",
@@ -20,13 +20,13 @@
         ],
         [
           "16",
-          "started ToGO"
+          "started ToGO Vending"
         ]
       ],
       "cvHeading": "Amman · Football and early ventures",
       "cv": [
         "I captained Amman FC during my 12 years at the club. We won promotion to the first division and finished third in the Jordanian national league.",
-        "At 16, I founded ToGO Vending at the sports complex where I trained."
+        "At 16, I started my first business, ToGO Vending. I sold drinks through vending machines at the sports complex where I trained."
       ],
       "gallery": [
         [
@@ -36,7 +36,7 @@
       ],
       "place": "Amman, Jordan",
       "headline": "Hi, I’m Osama",
-      "summary": "I captained Amman FC. At 16, I started my first business selling drinks at our training ground."
+      "summary": "I captained Amman FC. At 16, I started ToGO Vending, my first vending machine business."
     },
     {
       "id": "tomo",
@@ -54,7 +54,7 @@
       ],
       "cvHeading": "Tomo · Co-founder & CTO",
       "cv": [
-        "I launched Tomo’s AI training companion in May 2026. Around 400 athletes registered at one academy in Amman.",
+        "I launched Tomo’s AI training companion in May 2026. Around 400 athletes registered.",
         "I built the app with React Native, Expo, Node.js and PostgreSQL on AWS. I’m now building Tomo Coach to turn voice notes into player reports for clubs and leagues."
       ],
       "gallery": [
@@ -68,7 +68,7 @@
         ],
         [
           "academy",
-          "An earlier academy prototype with fictional attendance and training records."
+          "An early Tomo prototype with fictional attendance and training records."
         ]
       ],
       "place": "Tomo · Co-founder & CTO",

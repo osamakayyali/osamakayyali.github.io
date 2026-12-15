@@ -17,7 +17,7 @@ export function exhibits({ scene, box, caption, flush }) {
     scene.add(panel);
     const backing = new THREE.Mesh(
       new THREE.BoxGeometry(w + 0.32, h + 0.32, 0.22),
-      new THREE.MeshBasicMaterial({ color: id==='openai' ? 0xffffff : navy, toneMapped:false }),
+      new THREE.MeshBasicMaterial({ color: navy, toneMapped:false }),
     );
     panel.add(backing);
     for (const side of [-1, 1]) {
@@ -28,16 +28,16 @@ export function exhibits({ scene, box, caption, flush }) {
       trim.position.y = side * (h / 2 + 0.15);
       panel.add(trim);
     }
-    if (!textures.has(id)) textures.set(id, loader.loadAsync(id==='openai' ? 'assets/brand/openai.png' : photoUrl(id)));
+    if (!textures.has(id)) textures.set(id, loader.loadAsync(photoUrl(id)));
     textures
       .get(id)
       .then((map) => {
         map.colorSpace = THREE.SRGBColorSpace;
         map.anisotropy = 4;
-        const scale = Math.min(w / map.image.width, h / map.image.height) * (id==='openai' ? .66 : 1);
+        const scale = Math.min(w / map.image.width, h / map.image.height);
         const print = new THREE.Mesh(
           new THREE.PlaneGeometry(map.image.width * scale, map.image.height * scale),
-          new THREE.MeshBasicMaterial({ map, toneMapped: false, transparent: id==='openai', side: THREE.DoubleSide }),
+          new THREE.MeshBasicMaterial({ map, toneMapped: false, side: THREE.DoubleSide }),
         );
         print.position.z = 0.13;
         panel.add(print);
@@ -72,14 +72,6 @@ export function exhibits({ scene, box, caption, flush }) {
     caption(x, 10.57, -49.3, width, 0.8, side < 0 ? 'THE TEAM' : 'THE PITCH');
   }
   frame('tesera', 6, 9, -53.65, 7, 4.1, Math.PI);
-  // Above the lantern line on two posts fixed to the deck.
-  for (const z of [4.5,6.38]){
-    box(83.28,7.93,z,.32,5.15,.3,wood);
-    box(83.28,7.5,z,.36,.19,.34,gold);
-  }
-  frame('openai',83,10.53,5.44,2.65,2.65,-Math.PI/2);
-  box(83.22,8.51,5.44,.39,1.18,4.8,navy);
-  caption(82.98,8.51,5.44,4.55,.9,'CAMPUS LEAD').rotation.y=-Math.PI/2;
   flush();
 }
 

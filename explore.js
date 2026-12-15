@@ -240,7 +240,11 @@ export function explorer({ scene, body, walk, life, content, startWalk, material
   }
   function controls() {
     open('Controls');
-    line('WASD to move · Mouse or arrows to look · Shift to sprint · Space to jump · E to interact');
+    const touch = matchMedia('(pointer: coarse)').matches;
+    line(touch
+      ? 'Left thumb to move · Push fully to sprint · Drag right to look · Tap Fly, then hold Up or Down · Land to return'
+      : 'WASD to move · Mouse or arrows to look · Shift or double W to sprint · E to interact');
+    if (!touch) line('Space to jump · Double Space to fly or land · Hold Space to rise or Ctrl to descend');
     line(
       'B for signs · P for photos · M for map · H for horse · V to change view · I for inventory · C for CV',
     );
@@ -249,7 +253,7 @@ export function explorer({ scene, body, walk, life, content, startWalk, material
       panel.close();
     });
     for (const [key, label] of [
-      ['flight', 'Double Space to fly'],
+      ['flight', 'Flight controls'],
       ['look', 'Mouse look without dragging'],
       ['night', 'Evening cycle'],
     ]) {
@@ -349,7 +353,6 @@ export function explorer({ scene, body, walk, life, content, startWalk, material
       } else line('Approach your horse first.');
     });
   }
-  let jumpTime = -1000;
   addEventListener('keydown', (e) => {
     if (!walk.on || panel.open || $('cvPanel').open || e.repeat) return;
     if (e.code === 'KeyI') inventory();
@@ -357,10 +360,6 @@ export function explorer({ scene, body, walk, life, content, startWalk, material
     if (e.code === 'KeyH') use(4);
     if (e.code === 'KeyJ') use(1);
     if (/^Digit[1-9]$/.test(e.code)) use(Number(e.code.slice(-1)) - 1);
-    if (e.code === 'Space' && preferences.flight && !body.riding) {
-      if (performance.now() - jumpTime < 330) body.flying = !body.flying;
-      jumpTime = performance.now();
-    }
   });
   return {
     placed,
