@@ -242,9 +242,11 @@ export function explorer({ scene, body, walk, life, content, startWalk, material
     open('Controls');
     const touch = matchMedia('(pointer: coarse)').matches;
     line(touch
-      ? 'Left thumb to move · Push fully to sprint · Drag right to look · Tap Fly, then hold Up or Down · Land to return'
-      : 'WASD to move · Mouse or arrows to look · Shift or double W to sprint · E to interact');
-    if (!touch) line('Space to jump · Double Space to fly or land · Hold Space to rise or Ctrl to descend');
+      ? 'Left thumb to move · Push fully or push forward twice and hold to sprint · Drag right to look'
+      : 'WASD to move · Mouse or arrows to look · Shift or tap W twice and hold to sprint · E to interact');
+    line(touch
+      ? 'Tap Fly or double-tap Jump · Hold Up or Down · Tap Land or double-tap Up to land'
+      : 'Space to jump · Double Space to fly or land · Hold Space to rise or Ctrl to descend');
     line(
       'B for signs · P for photos · M for map · H for horse · V to change view · I for inventory · C for CV',
     );

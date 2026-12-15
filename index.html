@@ -788,9 +788,26 @@ function startWalk(x, z, yaw, pitch=x===68?-.24:.175) {
   $('airControls').hidden = !TOUCH;
   syncFlightButtons()
 }
-const lastTap = new Map()
+// Time the gap after release, so a longer first press doesn't eat the second tap.
+const taps = new Map()
+const tapWindow = 360
+function pressTap(action, time){
+  const first=taps.get(action)
+  if(first?.released != null && time-first.released <= tapWindow){
+    taps.delete(action)
+    return true
+  }
+  taps.set(action,{pressed:time})
+  return false
+}
+function releaseTap(action, time){
+  const first=taps.get(action)
+  if(!first || first.released != null)return
+  if(time-first.pressed <= tapWindow)first.released=time
+  else taps.delete(action)
+}
 function resetInput(){
-  lastTap.clear()
+  taps.clear()
   walk.keys.clear()
   walk.jump=walk.sprinting=false
   walk.lift=0
@@ -850,11 +867,11 @@ function updateWalk(dt) {
   syncFlightButtons()
   const descend=k.has('ControlLeft')||k.has('ControlRight')||walk.down!==null
   body.crouch(!body.flying&&descend)
-  const fullStick=!!walk.stick&&len>.95
-  if(walk.stick)$('stick').classList.toggle('sprint',fullStick)
-  const running=k.has('ShiftLeft')||k.has('ShiftRight')||(walk.sprinting&&iz>0)||fullStick
+  const stickSprint=walk.stick && (walk.stick.sprinting || len>=.85)
+  if(walk.stick)$('stick').classList.toggle('sprint',stickSprint)
+  const running=k.has('ShiftLeft')||k.has('ShiftRight')||(walk.sprinting&&iz>0)||stickSprint
   const pace=body.riding?(running?16:9):body.crouching?2.6:running?9:5.5
-  const speed=pace*Math.min(1,len)
+  const speed=stickSprint ? pace : pace*Math.min(1,len)
   const wish = len ? { x: (f.x * iz + r.x * ix) / len * speed, z: (f.z * iz + r.z * ix) / len * speed } : { x: 0, z: 0 };
   const wasGround=body.onGround
   const rise=walk.up!==null || (walk.lift>0 && !descend)
@@ -950,24 +967,50 @@ addEventListener('pointermove', e => {
   const st = walk.stick;
   if (st && e.pointerId === st.id) {
     let dx = (e.clientX - st.x0) / 50, dy = (e.clientY - st.y0) / 50; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+    // Use different on/off thresholds so a steady thumb cannot create extra taps.
+    if(!st.forward && dy<=-.4){
+      st.forward=true
+      st.sprinting=pressTap('forward',e.timeStamp)
+    }else if(st.forward && dy>=-.2){
+      st.forward=st.sprinting=false
+      releaseTap('forward',e.timeStamp)
+    }
     st.dx = dx; st.dy = dy; $('stick').firstChild.style.transform = `translate(${dx * 32}px, ${dy * 32}px)`;
   } else if (walk.look && e.pointerId === walk.look.id) { look(e.clientX - walk.look.x, e.clientY - walk.look.y); walk.look.x = e.clientX; walk.look.y = e.clientY; }
 });
-const release = e => { if (walk.stick && e.pointerId === walk.stick.id) { walk.stick = null; $('stick').style.display = 'none'; } if (walk.look && e.pointerId === walk.look.id) walk.look = null; };
+const release = e => {
+  if (walk.stick?.id===e.pointerId) {
+    if(e.type==='pointercancel')taps.delete('forward')
+    else if(walk.stick.forward)releaseTap('forward',e.timeStamp)
+    walk.stick=null
+    $('stick').style.display='none'
+  }
+  if(walk.look?.id===e.pointerId)walk.look=null
+}
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 renderer.domElement.addEventListener('wheel', e => { if (walk.on) walk.dist = THREE.MathUtils.clamp(walk.dist + e.deltaY * 0.01, 3, 16); }, { passive: true });
-$('flyBtn').onclick=()=>{if(canLook())toggleFlight()}
+$('flyBtn').onclick=()=>{
+  if(!canLook())return
+  taps.delete('up')
+  toggleFlight()
+}
 for(const [id,axis] of [['jumpBtn','up'],['downBtn','down']]){
   const button=$(id)
   button.onpointerdown=e=>{
     if(!canLook())return
     e.preventDefault()
     button.setPointerCapture(e.pointerId)
+    if(axis==='up'){
+      if(pressTap(axis,e.timeStamp))toggleFlight()
+      else if(!body.flying)walk.jump=true
+    }
     walk[axis]=e.pointerId
-    if(axis==='up'&&!body.flying)walk.jump=true
   }
   button.onlostpointercapture=button.onpointercancel=button.onpointerup=e=>{
-    if(walk[axis]===e.pointerId)walk[axis]=null
+    if(walk[axis]!==e.pointerId)return
+    if(e.type==='pointerup')releaseTap(axis,e.timeStamp)
+    else taps.delete(axis)
+    walk[axis]=null
   }
 }
 const GAME_KEYS = new Set(['ControlLeft','ControlRight','KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight']);
@@ -979,18 +1022,14 @@ addEventListener('keydown', e => {
   if(e.repeat || walk.keys.has(code))return
   walk.keys.add(code)
   if(code!=='Space' && code!=='KeyW')return
-  const now=performance.now()
-  if(lastTap.has(code) && now-lastTap.get(code)<330){
-    lastTap.delete(code)
+  if(pressTap(code,e.timeStamp)){
     if(code==='KeyW')walk.sprinting=true
     else toggleFlight()
-  }else{
-    lastTap.set(code,now)
-    if(code==='Space')walk.jump=true
-  }
+  }else if(code==='Space')walk.jump=true
 })
 addEventListener('keyup', e => {
-  walk.keys.delete(e.code)
+  if(!walk.keys.delete(e.code))return
+  releaseTap(e.code,e.timeStamp)
   if(e.code==='KeyW')walk.sprinting=false
 })
 addEventListener('blur', freeCursor);
@@ -1020,7 +1059,12 @@ function backToSigns(){
   startWalk(...hub)
   flash()
 }
-$('backSigns').onclick=e=>{if(e.detail)e.currentTarget.blur();backToSigns()}
+// A dialog restores focus to its opener. A mouse click should return Space to
+// the game after closing, while Tab users keep their focused button.
+$('ui').addEventListener('click',e=>{
+  if(canLook() && e.detail)e.target.closest('button')?.blur()
+},true)
+$('backSigns').onclick=backToSigns
 walk.backToSigns=backToSigns
 walk.arrive=arrive
 
